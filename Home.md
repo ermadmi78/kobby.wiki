@@ -1,3 +1,3 @@
 Kobby Wiki Home
 
-[Gradle Overview](GradleOverview)
+[Gradle Overview](Gradle-Overview)
