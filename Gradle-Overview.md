@@ -5,6 +5,7 @@ plugins {
     id("io.github.ermadmi78.kobby")
 }
 
+// Kobby Plugin Configuration
 kobby {
     // Schema location and parsing rules configuration
     schema {
