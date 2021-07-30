@@ -1,6 +1,10 @@
 ```kotlin
 import io.github.ermadmi78.kobby.kobby
 
+plugins {
+    id("io.github.ermadmi78.kobby")
+}
+
 kobby {
     // Schema location and parsing rules configuration
     schema {
