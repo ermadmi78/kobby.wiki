@@ -1,5 +1,5 @@
 Kobby uses GraphQL schema to generate Kotlin DSL client. By default, Kobby looks for all files with extension `graphqls`
-in project `src/main/resources` directory and all its subdirectories. You can change this behaviour by means of `schema`
+in `src/main/resources` directory and all its subdirectories. You can change this behaviour by means of `schema`
 section in `kobby` plugin extension.
 
 ## Explicitly specification of schema files location
