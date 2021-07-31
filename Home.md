@@ -1,4 +1,9 @@
 ![alt text](images/kobby_preview.png)
 
+Kobby is a codegen plugin of Kotlin DSL Client by GraphQL schema. The generated DSL supports execution of complex
+GraphQL queries, mutations and subscriptions in Kotlin with syntax similar to native GraphQL syntax. Moreover, you can
+customize generated DSL by means of GraphQL schema directives and Kotlin extension functions.
+
 * **Gradle**
     * [Available plugin settings](Available-Gradle-Plugin-Settings)
+    * [GraphQL schema location](Gradle-Schema-Location.md)

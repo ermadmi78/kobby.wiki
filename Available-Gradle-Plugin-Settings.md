@@ -1,5 +1,5 @@
 The main way to configure Kobby Gradle Plugin is to use Kobby extension.
-The script below contains all available plugin settings with default values.
+The script below shows all available plugin settings with default values in `build.gradle.kts`:
 ```kotlin
 import io.github.ermadmi78.kobby.kobby
 
