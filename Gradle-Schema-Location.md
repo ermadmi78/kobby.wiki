@@ -45,9 +45,5 @@ kobby {
 ```
 
 * `dir` is the root directory to scan. By default, is `src/main/resources`.
-* `includes` is the list
-  of [ANT style patterns](https://docs.gradle.org/current/javadoc/org/gradle/api/tasks/util/PatternFilterable.html) for
-  including matching files. By default, is `listOf("**/*.graphqls")`.
-* `excludes` is the list
-  of [ANT style patterns](https://docs.gradle.org/current/javadoc/org/gradle/api/tasks/util/PatternFilterable.html) to
-  exclude matching files. By default, is empty.
+* `includes` is the list of [ANT style patterns](https://docs.gradle.org/current/javadoc/org/gradle/api/tasks/util/PatternFilterable.html) for including matching files. By default, is `listOf("**/*.graphqls")`.
+* `excludes` is the list of [ANT style patterns](https://docs.gradle.org/current/javadoc/org/gradle/api/tasks/util/PatternFilterable.html) to exclude matching files. By default, is empty.
