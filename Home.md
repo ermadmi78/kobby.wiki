@@ -1,4 +1,4 @@
 ![alt text](images/kobby_preview.png)
 
 * **Gradle**
-    * [Available plugin settings](Gradle-Overview)
+    * [Available plugin settings](Available-Gradle-Plugin-Settings)
