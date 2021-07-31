@@ -6,4 +6,4 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
 
 * **Gradle**
     * [Available plugin settings](Available-Gradle-Plugin-Settings)
-    * [GraphQL schema location](Gradle-Schema-Location.md)
+    * [GraphQL schema location](Gradle-Schema-Location)
