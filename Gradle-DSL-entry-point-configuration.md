@@ -62,14 +62,14 @@ the [scan directory path](Gradle-GraphQL-Schema-Location) (`src/main/resources` 
 For several schema files, Kobby will calculate the common section of the path. For example, for files:
 
 ```text
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/schema.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/query/query.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/mutation/mutation.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/subscription/subscription.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/schema.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/query/query.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/mutation/mutation.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/subscription/subscription.graphqls
 ```
 
-the relative package name will be `io.github.ermadmi78.kobby.testcases.multifile` and the corresponding subfolder will
-be `io/github/ermadmi78/kobby/testcases/multifile`.
+the relative package name will be `io.github.ermadmi78.kobby.multifile` and the corresponding subfolder will
+be `io/github/ermadmi78/kobby/multifile`.
 
 To switch off relative package name calculation:
 
@@ -158,16 +158,16 @@ with package name `io.github.ermadmi78.kobby.cinema.api.kobby.kotlin`.
 Several schema files:
 
 ```text
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/schema.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/query/query.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/mutation/mutation.graphqls
-src/main/resources/io/github/ermadmi78/kobby/testcases/multifile/subscription/subscription.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/schema.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/query/query.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/mutation/mutation.graphqls
+src/main/resources/io/github/ermadmi78/kobby/multifile/subscription/subscription.graphqls
 ```
 
 by default will produce DSL entry point:
 
 ```text
-build/generated/sources/kobby/main/kotlin/io/github/ermadmi78/kobby/testcases/multifile/kobby/kotlin/graphql.kt
+build/generated/sources/kobby/main/kotlin/io/github/ermadmi78/kobby/multifile/kobby/kotlin/graphql.kt
 ```
 
-with package name `io.github.ermadmi78.kobby.testcases.multifile.kobby.kotlin`.
+with package name `io.github.ermadmi78.kobby.multifile.kobby.kotlin`.
