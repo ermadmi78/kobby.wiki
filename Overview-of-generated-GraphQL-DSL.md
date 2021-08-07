@@ -110,3 +110,5 @@ println("Film count: ${response.filmCount}")
 Note, that the `Query` interface extends `ExampleContext` interface. So, every "entity" interface that Kobby generates
 is an entry point for new GraphQL queries, mutations, and subscriptions. This enables us to use
 Kotlin [extension functions](https://kotlinlang.org/docs/extensions.html) for smart customization of the generated DSL.
+
+## ...to be continued
