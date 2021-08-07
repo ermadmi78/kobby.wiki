@@ -8,7 +8,7 @@ type Query {
 
 ## Context
 
-By our schema file `example.graphqls` Kobby will generate Kotlin file `example.kt` (more about entry point configuration
+By our schema file `example.graphqls` Kobby will generate Kotlin file `example.kt` (more about entry point
 see [here](Gradle-DSL-entry-point-configuration)):
 
 ```kotlin
