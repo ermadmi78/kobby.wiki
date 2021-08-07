@@ -42,7 +42,7 @@ query {
 }
 ```
 
-The query function argument `__projection` is responsible for building the query. It is of Kotlin lambda
+The query function argument `__projection` is responsible for building the query. It has a Kotlin lambda type
 with `QueryProjection` receiver:
 
 ```kotlin
