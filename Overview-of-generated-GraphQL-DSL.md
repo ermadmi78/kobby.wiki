@@ -73,7 +73,7 @@ fun createMyAdapter(): ExampleAdapter =
 ```
 
 We have used the `exampleContextOf` function, defined in `example.kt` file, to instantiate the `ExampleContext`
-interface. And then we called the `query` function to build the GraphQL query and get the response to the query.
+interface. And then we have called the `query` function to build the GraphQL query and get the response to the query.
 
 ## Entity
 
