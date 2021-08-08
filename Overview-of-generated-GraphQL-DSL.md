@@ -8,8 +8,7 @@ type Query {
 
 ## Context
 
-By our schema file (`example.graphqls`) Kobby will generate Kotlin file - `example.kt` (more about entry point
-see [here](Gradle-DSL-entry-point-configuration)):
+By our schema file (`example.graphqls`) Kobby will generate Kotlin file - `example.kt`:
 
 ```kotlin
 public fun exampleContextOf(adapter: ExampleAdapter): ExampleContext = ExampleContextImpl(adapter)
@@ -26,7 +25,8 @@ public interface ExampleContext {
 // ... skipped
 ```
 
-The `ExampleContext` interface is an entry point to generated client DSL. It contains three functions - `query`
+The `ExampleContext` interface is an entry point to generated client DSL (more about entry point configuration
+see [here](Gradle-DSL-entry-point-configuration)). It contains three functions - `query`
 , `mutation` and  `subscription` - which provide the ability to perform the corresponding GraphQL operations. Our
 schema `example.graphqls` only defines a `Query` type, so the generated mutations and subscriptions are dummy. But the
 query function allows us to create and execute real GraphQL queries according to our schema. Let's try to execute a
