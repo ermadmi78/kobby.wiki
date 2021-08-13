@@ -219,19 +219,13 @@ By this complex schema, Kobby will generate a graphs of projections, entities an
 ```kotlin
 @ExampleDSL
 public interface QueryProjection {
-    public fun films(
-        offset: Int, limit: Int,
-        __projection: FilmProjection.() -> Unit
-    ): Unit
+    public fun films(offset: Int, limit: Int, __projection: FilmProjection.() -> Unit): Unit
 }
 
 @ExampleDSL
 public interface FilmProjection {
     public fun title(): Unit
-    public fun actors(
-        offset: Int, limit: Int,
-        __projection: ActorProjection.() -> Unit
-    ): Unit
+    public fun actors(offset: Int, limit: Int, __projection: ActorProjection.() -> Unit): Unit
 }
 
 @ExampleDSL
