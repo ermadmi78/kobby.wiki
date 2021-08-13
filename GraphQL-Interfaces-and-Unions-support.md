@@ -27,23 +27,6 @@ type Rectangle implements Shape {
 }
 ```
 
-This schema allows you to build GraphQL queries of the form:
-
-```graphql
-query {
-    shapes {
-        background
-        ... on Circle {
-            radius
-        }
-        ... on Rectangle {
-            width
-            height
-        }
-    }
-}
-```
-
 ### Projection
 
 To support the construction of such queries, Kobby generates the following projection graph:
@@ -91,6 +74,25 @@ interfaces: `ShapeQualification` and `ShapeQualifiedProjection`.
 - the `ShapeQualifiedProjection` is just "projection" + "qualification" interface.
 
 With the help of such additional interfaces for projection, we can build queries for complex data types:
+
+GraphQL query:
+
+```graphql
+query {
+    shapes {
+        background
+        ... on Circle {
+            radius
+        }
+        ... on Rectangle {
+            width
+            height
+        }
+    }
+}
+```
+
+Kotlin query:
 
 ```kotlin
 fun main() = runBlocking {
