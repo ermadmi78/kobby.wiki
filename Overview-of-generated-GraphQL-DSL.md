@@ -191,3 +191,148 @@ public data class QueryDto @JsonCreator constructor(
 
 Kobby does not currently support [Kotlin Serialization](https://github.com/Kotlin/kotlinx.serialization), but support is
 planned for [future releases](https://github.com/ermadmi78/kobby/issues/7).
+
+## Complex graph query
+
+GraphQL is commonly used to query complex graphs of related objects. Let's complicate our GraphQL schema:
+
+```graphql
+type Query {
+    films(offset: Int!, limit: Int!): [Film!]!
+}
+
+type Film {
+    title: String!
+    actors(offset: Int!, limit: Int!): [Actor!]!
+}
+
+type Actor {
+    firstName: String!
+    lastName: String
+}
+```
+
+By this complex schema, Kobby will generate a graphs of projections, entities and data transfer objects.
+
+### Projection graph
+
+```kotlin
+@ExampleDSL
+public interface QueryProjection {
+    public fun films(
+        offset: Int, limit: Int,
+        __projection: FilmProjection.() -> Unit
+    ): Unit
+}
+
+@ExampleDSL
+public interface FilmProjection {
+    public fun title(): Unit
+    public fun actors(
+        offset: Int, limit: Int,
+        __projection: ActorProjection.() -> Unit
+    ): Unit
+}
+
+@ExampleDSL
+public interface ActorProjection {
+    public fun firstName(): Unit
+    public fun lastName(): Unit
+}
+```
+
+With the help of such a projection graph, we can build complex queries.
+
+GraphQL query:
+
+```graphql
+query {
+    films(offset: 0, limit: 100) {
+        title
+        actors(offset: 0, limit: 100) {
+            firstName
+            lastName
+        }
+    }
+}
+```
+
+Kotlin query:
+
+```kotlin
+fun main() = runBlocking {
+    val context: ExampleContext = exampleContextOf(createMyAdapter())
+    val response: Query = context.query {
+        films(offset = 0, limit = 100) {
+            title()
+            actors(offset = 0, limit = 100) {
+                firstName()
+                lastName()
+            }
+        }
+    }
+}
+```
+
+### Entity graph
+
+```kotlin
+public interface Query : ExampleContext {
+    public val films: List<Film>
+}
+
+public interface Film : ExampleContext {
+    public val title: String
+    public val actors: List<Actor>
+}
+
+public interface Actor : ExampleContext {
+    public val firstName: String
+    public val lastName: String?
+}
+```
+
+Such an entity graph allows us to work with a complex query result:
+
+```kotlin
+val response: Query = context.query {
+    films(offset = 0, limit = 100) {
+        title()
+        actors(offset = 0, limit = 100) {
+            firstName()
+            lastName()
+        }
+    }
+}
+
+response.films.forEach { film: Film ->
+    println()
+    println(film.title)
+    println("Actors:")
+    film.actors.forEach { actor: Actor ->
+        println("  ${actor.firstName} ${actor.lastName}")
+    }
+}
+```
+
+### DTO graph
+
+Jackson's annotations skipped
+
+```kotlin
+public data class QueryDto(
+    public val films: List<FilmDto>? = null
+)
+
+public data class FilmDto(
+    public val title: String? = null,
+    public val actors: List<ActorDto>? = null
+)
+
+public data class ActorDto(
+    public val firstName: String? = null,
+    public val lastName: String? = null
+)
+```
+
+Such an DTO graph helps us to deserialize a complex JSON result.
