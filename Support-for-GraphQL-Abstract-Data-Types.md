@@ -247,3 +247,198 @@ public data class RectangleDto(
     public val height: Int? = null
 ) : ShapeDto
 ```
+
+## GraphQL Union
+
+Let's make a GraphQL union out of the `Shape` interface in our example schema, and see how Kobby works with GraphQL
+unions:
+
+```graphql
+type Query {
+    shapes: [Shape!]!
+}
+
+union Shape = Circle | Rectangle
+
+type Circle {
+    radius: Int!
+}
+
+type Rectangle {
+    width: Int!
+    height: Int!
+}
+```
+
+The generated DSL for the new example is identical to the DSL for the old example, but without the `background` field in
+the generated `Shape` interfaces and classes. So the GraphQL union for Kobby is just a marker interface.
+
+### Projection
+
+```kotlin
+@ExampleDSL
+public interface QueryProjection {
+    public fun shapes(__projection: ShapeQualifiedProjection.() -> Unit = {}): Unit
+}
+
+@ExampleDSL
+public interface ShapeProjection
+
+@ExampleDSL
+public interface ShapeQualification {
+    public fun __onCircle(__projection: CircleProjection.() -> Unit): Unit
+    public fun __onRectangle(__projection: RectangleProjection.() -> Unit): Unit
+}
+
+@ExampleDSL
+public interface ShapeQualifiedProjection : ShapeProjection, ShapeQualification
+
+@ExampleDSL
+public interface CircleProjection : ShapeProjection {
+    public fun radius(): Unit
+}
+
+@ExampleDSL
+public interface RectangleProjection : ShapeProjection {
+    public fun width(): Unit
+    public fun height(): Unit
+}
+```
+
+GraphQL query:
+
+```graphql
+query {
+    shapes {
+        ... on Circle {
+            radius
+        }
+        ... on Rectangle {
+            width
+            height
+        }
+    }
+}
+```
+
+Kotlin query:
+
+```kotlin
+fun main() = runBlocking {
+    val context: ExampleContext = exampleContextOf(createMyAdapter())
+    val response: Query = context.query {
+        shapes {
+            __onCircle {
+                radius()
+            }
+            __onRectangle {
+                width()
+                height()
+            }
+        }
+    }
+}
+```
+
+### Entity
+
+```kotlin
+public interface Query : ExampleContext {
+    public val shapes: List<Shape>
+}
+
+public interface Shape : ExampleContext
+
+public interface Circle : ExampleContext, Shape {
+    public val radius: Int
+}
+
+public interface Rectangle : ExampleContext, Shape {
+    public val width: Int
+    public val height: Int
+}
+```
+
+Handle the results of queries to union:
+
+```kotlin
+val response: Query = context.query {
+    shapes {
+        __onCircle {
+            radius()
+        }
+        __onRectangle {
+            width()
+            height()
+        }
+    }
+}
+response.shapes.forEach { shape: Shape ->
+    when (shape) {
+        is Circle ->
+            println("Circle with radius ${shape.radius}")
+        is Rectangle ->
+            println(
+                "Rectangle with width ${shape.width} and height ${shape.height}"
+            )
+    }
+}
+```
+
+### DTO
+
+```kotlin
+@JsonTypeName(value = "Query")
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    include = JsonTypeInfo.As.PROPERTY,
+    property = "__typename",
+    defaultImpl = QueryDto::class
+)
+@JsonInclude(value = JsonInclude.Include.NON_ABSENT)
+public data class QueryDto @JsonCreator constructor(
+    public val shapes: List<ShapeDto>? = null
+)
+
+// -----------------------------------------------------------------
+
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    include = JsonTypeInfo.As.PROPERTY,
+    property = "__typename"
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = CircleDto::class, name = "Circle"),
+    JsonSubTypes.Type(value = RectangleDto::class, name = "Rectangle")
+)
+public interface ShapeDto
+
+// -----------------------------------------------------------------
+
+@JsonTypeName(value = "Circle")
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    include = JsonTypeInfo.As.PROPERTY,
+    property = "__typename",
+    defaultImpl = CircleDto::class
+)
+@JsonInclude(value = JsonInclude.Include.NON_ABSENT)
+public data class CircleDto @JsonCreator constructor(
+    public val radius: Int? = null
+) : ShapeDto
+
+// -----------------------------------------------------------------
+
+@JsonTypeName(value = "Rectangle")
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    include = JsonTypeInfo.As.PROPERTY,
+    property = "__typename",
+    defaultImpl = RectangleDto::class
+)
+@JsonInclude(value = JsonInclude.Include.NON_ABSENT)
+public data class RectangleDto(
+    public val width: Int? = null,
+    public val height: Int? = null
+) : ShapeDto
+```
