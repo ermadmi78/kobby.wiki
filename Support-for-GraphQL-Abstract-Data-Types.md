@@ -50,35 +50,35 @@ To support the construction of such queries, Kobby generates the following proje
 
 ```kotlin
 @ExampleDSL
-public interface QueryProjection {
-    public fun shapes(__projection: ShapeQualifiedProjection.() -> Unit = {}): Unit
+interface QueryProjection {
+    fun shapes(__projection: ShapeQualifiedProjection.() -> Unit = {}): Unit
 }
 
 @ExampleDSL
-public interface ShapeProjection {
-    public fun background(): Unit
+interface ShapeProjection {
+    fun background(): Unit
 }
 
 @ExampleDSL
-public interface ShapeQualification {
-    public fun __onCircle(__projection: CircleProjection.() -> Unit): Unit
-    public fun __onRectangle(__projection: RectangleProjection.() -> Unit): Unit
+interface ShapeQualification {
+    fun __onCircle(__projection: CircleProjection.() -> Unit): Unit
+    fun __onRectangle(__projection: RectangleProjection.() -> Unit): Unit
 }
 
 @ExampleDSL
-public interface ShapeQualifiedProjection : ShapeProjection, ShapeQualification
+interface ShapeQualifiedProjection : ShapeProjection, ShapeQualification
 
 @ExampleDSL
-public interface CircleProjection : ShapeProjection {
-    public override fun background(): Unit
-    public fun radius(): Unit
+interface CircleProjection : ShapeProjection {
+    override fun background(): Unit
+    fun radius(): Unit
 }
 
 @ExampleDSL
-public interface RectangleProjection : ShapeProjection {
-    public override fun background(): Unit
-    public fun width(): Unit
-    public fun height(): Unit
+interface RectangleProjection : ShapeProjection {
+    override fun background(): Unit
+    fun width(): Unit
+    fun height(): Unit
 }
 ```
 
@@ -134,23 +134,23 @@ fun main() = runBlocking {
 In the entity graph, the entity `Shape` is the base interface for entities of inherited types:
 
 ```kotlin
-public interface Query : ExampleContext {
-    public val shapes: List<Shape>
+interface Query : ExampleContext {
+    val shapes: List<Shape>
 }
 
-public interface Shape : ExampleContext {
-    public val background: String
+interface Shape : ExampleContext {
+    val background: String
 }
 
-public interface Circle : ExampleContext, Shape {
-    public override val background: String
-    public val radius: Int
+interface Circle : ExampleContext, Shape {
+    override val background: String
+    val radius: Int
 }
 
-public interface Rectangle : ExampleContext, Shape {
-    public override val background: String
-    public val width: Int
-    public val height: Int
+interface Rectangle : ExampleContext, Shape {
+    override val background: String
+    val width: Int
+    val height: Int
 }
 ```
 
@@ -197,8 +197,8 @@ in Jackson's annotations. What helps the adapter to deserialize abstract data ty
     defaultImpl = QueryDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class QueryDto @JsonCreator constructor(
-    public val shapes: List<ShapeDto>? = null
+data class QueryDto @JsonCreator constructor(
+    val shapes: List<ShapeDto>? = null
 )
 
 // -----------------------------------------------------------------
@@ -212,8 +212,8 @@ public data class QueryDto @JsonCreator constructor(
     JsonSubTypes.Type(value = CircleDto::class, name = "Circle"),
     JsonSubTypes.Type(value = RectangleDto::class, name = "Rectangle")
 )
-public interface ShapeDto {
-    public val background: String?
+interface ShapeDto {
+    val background: String?
 }
 
 // -----------------------------------------------------------------
@@ -226,9 +226,9 @@ public interface ShapeDto {
     defaultImpl = CircleDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class CircleDto(
-    public override val background: String? = null,
-    public val radius: Int? = null
+data class CircleDto(
+    override val background: String? = null,
+    val radius: Int? = null
 ) : ShapeDto
 
 // -----------------------------------------------------------------
@@ -241,10 +241,10 @@ public data class CircleDto(
     defaultImpl = RectangleDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class RectangleDto(
-    public override val background: String? = null,
-    public val width: Int? = null,
-    public val height: Int? = null
+data class RectangleDto(
+    override val background: String? = null,
+    val width: Int? = null,
+    val height: Int? = null
 ) : ShapeDto
 ```
 
@@ -277,31 +277,31 @@ the generated `Shape` interfaces and classes. So the GraphQL union for Kobby is 
 
 ```kotlin
 @ExampleDSL
-public interface QueryProjection {
-    public fun shapes(__projection: ShapeQualifiedProjection.() -> Unit = {}): Unit
+interface QueryProjection {
+    fun shapes(__projection: ShapeQualifiedProjection.() -> Unit = {}): Unit
 }
 
 @ExampleDSL
-public interface ShapeProjection
+interface ShapeProjection
 
 @ExampleDSL
-public interface ShapeQualification {
-    public fun __onCircle(__projection: CircleProjection.() -> Unit): Unit
-    public fun __onRectangle(__projection: RectangleProjection.() -> Unit): Unit
+interface ShapeQualification {
+    fun __onCircle(__projection: CircleProjection.() -> Unit): Unit
+    fun __onRectangle(__projection: RectangleProjection.() -> Unit): Unit
 }
 
 @ExampleDSL
-public interface ShapeQualifiedProjection : ShapeProjection, ShapeQualification
+interface ShapeQualifiedProjection : ShapeProjection, ShapeQualification
 
 @ExampleDSL
-public interface CircleProjection : ShapeProjection {
-    public fun radius(): Unit
+interface CircleProjection : ShapeProjection {
+    fun radius(): Unit
 }
 
 @ExampleDSL
-public interface RectangleProjection : ShapeProjection {
-    public fun width(): Unit
-    public fun height(): Unit
+interface RectangleProjection : ShapeProjection {
+    fun width(): Unit
+    fun height(): Unit
 }
 ```
 
@@ -343,19 +343,19 @@ fun main() = runBlocking {
 ### Entity
 
 ```kotlin
-public interface Query : ExampleContext {
-    public val shapes: List<Shape>
+interface Query : ExampleContext {
+    val shapes: List<Shape>
 }
 
-public interface Shape : ExampleContext
+interface Shape : ExampleContext
 
-public interface Circle : ExampleContext, Shape {
-    public val radius: Int
+interface Circle : ExampleContext, Shape {
+    val radius: Int
 }
 
-public interface Rectangle : ExampleContext, Shape {
-    public val width: Int
-    public val height: Int
+interface Rectangle : ExampleContext, Shape {
+    val width: Int
+    val height: Int
 }
 ```
 
@@ -396,8 +396,8 @@ response.shapes.forEach { shape: Shape ->
     defaultImpl = QueryDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class QueryDto @JsonCreator constructor(
-    public val shapes: List<ShapeDto>? = null
+data class QueryDto @JsonCreator constructor(
+    val shapes: List<ShapeDto>? = null
 )
 
 // -----------------------------------------------------------------
@@ -411,7 +411,7 @@ public data class QueryDto @JsonCreator constructor(
     JsonSubTypes.Type(value = CircleDto::class, name = "Circle"),
     JsonSubTypes.Type(value = RectangleDto::class, name = "Rectangle")
 )
-public interface ShapeDto
+interface ShapeDto
 
 // -----------------------------------------------------------------
 
@@ -423,8 +423,8 @@ public interface ShapeDto
     defaultImpl = CircleDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class CircleDto @JsonCreator constructor(
-    public val radius: Int? = null
+data class CircleDto @JsonCreator constructor(
+    val radius: Int? = null
 ) : ShapeDto
 
 // -----------------------------------------------------------------
@@ -437,8 +437,8 @@ public data class CircleDto @JsonCreator constructor(
     defaultImpl = RectangleDto::class
 )
 @JsonInclude(value = JsonInclude.Include.NON_ABSENT)
-public data class RectangleDto(
-    public val width: Int? = null,
-    public val height: Int? = null
+data class RectangleDto(
+    val width: Int? = null,
+    val height: Int? = null
 ) : ShapeDto
 ```
