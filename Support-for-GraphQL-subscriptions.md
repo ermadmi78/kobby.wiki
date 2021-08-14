@@ -69,3 +69,64 @@ the `subscribe` function, a session is created, and when we exit it, the session
 The `subscribe` function is executed in scope of `ExampleReceiver` interface, and we can call the `receive` function to
 receive the next message. Messages are usually listened to in an infinite loop with a call to the `receive` function
 inside the loop. Let's try this:
+
+```kotlin
+fun main() = runBlocking {
+    val context: ExampleContext = exampleContextOf(createMyAdapter())
+    context.subscription {
+        filmCreated {
+            title()
+        }
+    }.subscribe {
+        // Subscription session created
+        for (i in 1..3) { // Listening to the first 3 messages
+            val message: Subscription = receive() // receive the next message
+            println("Film created: ${message.filmCreated.title}")
+        }
+    }
+    // Subscription session destroyed
+}
+```
+
+### Projection, Entity and DTO
+
+There are no surprises here - projections, entities and data transfer objects are the same as we used to see them in
+queries.
+
+**Projection:**
+
+```kotlin
+@ExampleDSL
+public interface SubscriptionProjection {
+    public fun filmCreated(__projection: FilmProjection.() -> Unit): Unit
+}
+
+@ExampleDSL
+public interface FilmProjection {
+    public fun title(): Unit
+}
+```
+
+**Entity:**
+
+```kotlin
+public interface Subscription : ExampleContext {
+    public val filmCreated: Film
+}
+
+public interface Film : ExampleContext {
+    public val title: String
+}
+```
+
+**DTO (without Jackson's annotations):**
+
+```kotlin
+public data class SubscriptionDto(
+    public val filmCreated: FilmDto? = null
+)
+
+public data class FilmDto(
+    public val title: String? = null
+)
+```
