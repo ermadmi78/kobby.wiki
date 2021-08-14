@@ -6,3 +6,4 @@
     * [GraphQL scalar mapping](Gradle-GraphQL-Scalar-Mapping)
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
+    * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
