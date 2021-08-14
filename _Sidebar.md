@@ -7,3 +7,4 @@
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
+    * [Subscriptions](Support-for-GraphQL-subscriptions)
