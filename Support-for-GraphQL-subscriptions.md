@@ -128,3 +128,31 @@ data class FilmDto(
     val title: String? = null
 )
 ```
+
+### Adapter
+
+```kotlin
+interface ExampleAdapter {
+    suspend fun executeQuery(query: String, variables: Map<String, Any?>): QueryDto
+    suspend fun executeMutation(query: String, variables: Map<String, Any?>): MutationDto
+    suspend fun executeSubscription(
+        query: String,
+        variables: Map<String, Any?>,
+        block: suspend ExampleReceiver<SubscriptionDto>.() -> Unit
+    ): Unit
+}
+
+@ExampleDSL
+fun interface ExampleReceiver<out T> {
+    suspend fun receive(): T
+}
+```
+
+The `executeSubscription` function is called from `subscribe` function of `ExampleSubscriber` interface, which is
+reflected in the function's semantics. Like the `executeQuery` and `executeMutation` functions,
+the `executeSubscription` function takes `query` and `variables` arguments to send them to the server, but does not
+return a response. Instead, it starts a long-lived session to listen for incoming DTO messages by invoking the `block`
+argument. Thus, the `subscribe` function of the `ExampleSubscriber` interface takes DTO messages from the adapter layer,
+wraps them with an "entity" interface, and returns the entities to the application code.
+
+TODO - add reference to Ktor adapter configuration article.
