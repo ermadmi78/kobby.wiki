@@ -1,5 +1,5 @@
 The [@default](Directive-@default) directive provides the ability to generate a DSL in such a way that the field marked
-with this directive is automatically added to the request. The `@required` directive does the same, but does not allow
+with this directive is automatically added to the query. The `@required` directive does the same, but does not allow
 excluding the field marked with this directive from the query. Kobby does not generate `__withoutXXX()` methods for
 fields marked with such a directive, and does not allow such fields to be excluded using the `__minimize()`
 function. Let define a GraphQL schema:
