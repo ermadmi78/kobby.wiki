@@ -3,3 +3,9 @@ of [GraphQL schema directives](http://spec.graphql.org/June2018/#sec-Language.Di
 [Kotlin extension functions](https://kotlinlang.org/docs/extensions.html).
 
 * [Directive @default](Directive-@default)
+* [Directive @required](Directive-@required)
+
+## Restrictions
+
+In case of a field is marked with several directives at once - `@default`, `@required`, `@primaryKey`, the behavior of
+the Kobby Plugin is undefined!

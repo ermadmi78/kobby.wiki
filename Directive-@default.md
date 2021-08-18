@@ -21,6 +21,10 @@ val response = context.query {
         title()
     }
 }
+
+response.films.forEach { film ->
+    println("Film ${film.id} ${film.title}")
+}
 ```
 
 Imagine that the `id` field is present in almost all of our queries in the application code. In order not to write
@@ -49,6 +53,10 @@ val response = context.query {
         title()
     }
 }
+
+response.films.forEach { film ->
+    println("Film ${film.id} ${film.title}")
+}
 ```
 
 The generated DSL will automatically add the `id` field to the projection of the `Film` query. If you need to exclude
@@ -61,6 +69,10 @@ val response = context.query {
         __withoutId()
         title()
     }
+}
+
+response.films.forEach { film ->
+    println("Film ${film.title}")
 }
 ```
 
@@ -75,6 +87,10 @@ val response = context.query {
         title()
     }
 }
+
+response.films.forEach { film ->
+    println("Film ${film.title}")
+}
 ```
 
 The `__minimize()` function is automatically generated for all types defined in the schema, regardless of whether those
@@ -88,3 +104,6 @@ types have fields marked with `@default` directive or not.
   interface field.
 
 In case of violation of any restriction, the directive will be ignored.
+
+In case of a field is marked with several directives at once - `@default`, `@required`, `@primaryKey`, the behavior of
+the Kobby Plugin is undefined!
