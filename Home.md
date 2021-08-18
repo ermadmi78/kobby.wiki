@@ -13,3 +13,5 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
     * [Subscriptions](Support-for-GraphQL-subscriptions)
+    * **[Customization](Client-DSL-Customization)**
+        * [Directive @default](Directive-@default) 
