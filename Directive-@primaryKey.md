@@ -32,7 +32,7 @@ response.films.forEach { film ->
 }
 ```
 
-If we want to generate a DSL that will automatically include the `id` field in the query and generate the `equals`
+If we want to generate a DSL that will automatically include the `id` field in the query and to generate the `equals`
 and `hashCode` functions for the `Film` entity using the `id` field, we must mark this field with the `@primaryKey`
 directive. Let's modify our schema:
 
