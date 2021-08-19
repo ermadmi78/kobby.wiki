@@ -11,3 +11,4 @@
     * [Customization](Client-DSL-Customization)
         * [Directive @default](Directive-@default)
         * [Directive @required](Directive-@required)
+        * [Directive @primaryKey](Directive-@primaryKey)

@@ -4,6 +4,7 @@ of [GraphQL schema directives](http://spec.graphql.org/June2018/#sec-Language.Di
 
 * [Directive @default](Directive-@default)
 * [Directive @required](Directive-@required)
+* [Directive @primaryKey](Directive-@primaryKey)
 
 ## Restrictions
 
