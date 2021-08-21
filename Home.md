@@ -17,3 +17,4 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
         * [Directive @default](Directive-@default)
         * [Directive @required](Directive-@required)
         * [Directive @primaryKey](Directive-@primaryKey)
+        * [Directive @selection](Directive-@selection)

@@ -12,3 +12,4 @@
         * [Directive @default](Directive-@default)
         * [Directive @required](Directive-@required)
         * [Directive @primaryKey](Directive-@primaryKey)
+        * [Directive @selection](Directive-@selection)
