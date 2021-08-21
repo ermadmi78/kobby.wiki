@@ -149,3 +149,18 @@ interface QueryFilmsSelection {
 @ExampleDSL
 interface QueryFilmsQuery : QueryFilmsSelection, FilmProjection
 ```
+
+For the `films` field marked with the `@selection` directive, Kobby generates an additional `QueryFilmsSelection`
+interface that contains all the optional arguments. Since the `films` field returns a list of films, its lambda must
+also contain the projection of the `Film` type. To do this, Kobby generates a third interface, `QueryFilmsQuery`, which
+is simply `QueryFilmsSelection` + `FilmProjection` (naming convention is simple: "selection" + "projection" = "query").
+And the `QueryFilmsQuery` interface is used as a receiver of the `QueryProjection.films` lambda expression.
+
+## Restrictions
+
+* The `@selection` directive can only be applied to a field than contains optional arguments - nullable arguments or
+  arguments with default value.
+* The `@selection` directive cannot be applied to overridden fields. In this case, apply the directive to the base
+  interface field.
+
+In case of violation of any restriction, the directive will be ignored.
