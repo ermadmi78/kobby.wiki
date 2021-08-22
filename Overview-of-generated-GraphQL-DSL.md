@@ -143,8 +143,6 @@ communicate between client and server. Kobby doesn't want to get attached to any
 threshold, Kobby is able to generate adapter implementations for the [Ktor](https://ktor.io/) library. To ask Kobby to
 generate the Ktor adapter implementation, just add `io.ktor:ktor-client-cio` dependency to you project.
 
-TODO - add reference to Ktor adapter configuration article.
-
 ## DTO
 
 As you can see, the adapter is returning `QueryDto` object from `executeQuery` function. What's this?
