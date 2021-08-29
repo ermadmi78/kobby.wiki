@@ -158,7 +158,7 @@ And the `QueryFilmsQuery` interface is used as a receiver of the `QueryProjectio
 
 ## Restrictions
 
-* The `@selection` directive can only be applied to a field than contains optional arguments - nullable arguments or
+* The `@selection` directive can only be applied to a field that contains optional arguments - nullable arguments or
   arguments with default value.
 * The `@selection` directive cannot be applied to overridden fields. In this case, apply the directive to the base
   interface field.
