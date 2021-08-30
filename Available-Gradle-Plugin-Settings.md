@@ -96,7 +96,7 @@ kobby {
 
         // Configuration of DTO classes generation
         dto {
-            // Package name for DTO classes relative to root package name
+            // Package name for DTO classes. Relative to root package name.
             packageName = "dto"
 
             // Prefix of DTO classes
