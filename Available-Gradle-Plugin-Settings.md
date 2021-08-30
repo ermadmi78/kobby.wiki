@@ -49,7 +49,6 @@ kobby {
     // Configuration of Kotlin DSL generation
     kotlin {
         // Is Kotlin DSL generation enabled
-        // By default `true` if `compileKotlin` task is available
         enabled = true
 
         // Mapping GraphQL scalars to Kotlin classes
