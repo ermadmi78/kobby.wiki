@@ -315,6 +315,7 @@ kobby {
             packageName = "resolver"
 
             // Prefix for resolver interfaces
+            // By default is capitalized context name
             prefix = null // String
 
             // Postfix for resolver interfaces
