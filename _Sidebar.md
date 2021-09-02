@@ -13,3 +13,4 @@
         * [Directive @required](Directive-@required)
         * [Directive @primaryKey](Directive-@primaryKey)
         * [Directive @selection](Directive-@selection)
+* **[GraphQL Java Kickstart support](GraphQL-Java-Kickstart-support)**      
