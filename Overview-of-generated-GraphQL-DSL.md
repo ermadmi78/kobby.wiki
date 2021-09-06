@@ -165,7 +165,7 @@ uses [configurable scalar mapping](Gradle-GraphQL-Scalar-Mapping) to map Kotlin 
 the implementation of the `Query` "entity" interface is just a wrapper over `QueryDto` object returned by the adapter.
 
 To help the adapter deserialize JSON into a DTO objects, Kobby supports [Jackson](https://github.com/FasterXML/jackson)
-annotation generation. To switch on Jackson support, just add "com.fasterxml.jackson.core:jackson-annotations"
+annotation generation. To switch on Jackson support, just add `com.fasterxml.jackson.core:jackson-annotations`
 dependency to you project, and Kobby will generate appropriate annotations for DTO classes:
 
 ```kotlin
