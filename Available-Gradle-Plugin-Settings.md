@@ -1,5 +1,6 @@
-The main way to configure Kobby Gradle Plugin is to use Kobby extension.
-The script below shows all available plugin settings with default values in `build.gradle.kts`:
+The main way to configure Kobby Gradle Plugin is to use Kobby extension. The script below shows all available plugin
+settings with default values in `build.gradle.kts`:
+
 ```kotlin
 import io.github.ermadmi78.kobby.kobby
 
@@ -130,6 +131,18 @@ kobby {
                 // By default `true` if `com.fasterxml.jackson.core:jackson-annotations`
                 // artifact is in the project dependencies
                 enabled = null // Boolean
+
+                // Customize the @JsonTypeInfo annotation's `use` property.
+                typeInfoUse = "NAME"
+
+                // Customize the @JsonTypeInfo annotation's `include` property.
+                typeInfoInclude = "PROPERTY"
+
+                // Customize the @JsonTypeInfo annotation's `property` property.
+                typeInfoProperty = "__typename"
+
+                // Customize the @JsonInclude annotation's `value` property.
+                jsonInclude = "NON_ABSENT"
             }
 
             // Configuration of DTO builders generation
