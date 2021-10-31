@@ -130,3 +130,107 @@ Kobby поддерживает два способа конфигурации п
 fun cinemaContextOf(adapter: CinemaAdapter): CinemaContext =
     CinemaContextImpl(adapter)
 ```
+
+В качестве аргумента функция `cinemaContextOf` принимает ссылку на адаптер - `CinemaAdapter`. Что такое адаптер? Дело в
+том, что созданный нами контекст, ничего не знает о транспортном уровне и о протоколе взаимодействия GraphQL. Он просто
+собирает строку запроса, и передает ее адаптеру. А адаптер в свою очередь должен выполнить всю грязную работу — передать
+запрос серверу, а так же получить и десериализовать ответ. Можно написать собственную реализацию адаптера или
+воспользоваться адаптером по умолчанию, созданным плагином.
+
+Мы возьмем адаптер по умолчанию. Он использует Ktor для взаимодействия с сервером. GraphQL запросы и мутации выполняются
+поверх HTTP, а сеансы подписки устанавливаются поверх WebSocket:
+
+```kotlin
+fun createKtorAdapter(): CinemaAdapter {
+    // Create Ktor http client
+    val client = HttpClient {
+        install(WebSockets)
+    }
+
+    // Create Jackson object mapper
+    val mapper = jacksonObjectMapper().registerModule(
+        ParameterNamesModule(JsonCreator.Mode.PROPERTIES)
+    )
+
+    // Create default implementation of CinemaAdapter
+    return CinemaCompositeKtorAdapter(
+        client = client,
+        httpUrl = "http://localhost:8080/graphql",
+        webSocketUrl = "ws://localhost:8080/subscriptions",
+        mapper = object : CinemaMapper {
+            override fun serialize(value: Any): String =
+                mapper.writeValueAsString(value)
+
+            override fun <T : Any> deserialize(
+                content: String,
+                contentType: KClass<T>
+            ): T = mapper.readValue(content, contentType.java)
+        }
+    )
+}
+```
+
+## Выполнение запросов
+
+Мы готовы выполнить наш первый запрос. Давайте попробуем найти фильм с актерами по его идентификатору. В GraphQL этот
+запрос выглядит так:
+
+```graphql
+query {
+    film(id: 0) {
+        id
+        title
+        actors {
+            id
+            firstName
+            lastName
+        }
+    }
+}
+```
+
+Для Kotlin наш запрос выглядит практически точно так же:
+
+```kotlin
+// Instantiate DSL context
+val context = cinemaContextOf(createKtorAdapter())
+
+val result = context.query {
+    film(id = 0L) {
+        id()
+        title()
+        actors {
+            id()
+            firstName()
+            lastName()
+        }
+    }
+}
+```
+
+Функция `context.query` объявлена с модификатором `suspend`, поэтому она не блокирует текущий поток. А что же мы
+получаем в качестве результата выполнения запроса? В GraphQL результатом является JSON, который выглядит следующим
+образом:
+
+```json
+{
+  "data": {
+    "film": {
+      "id": "0",
+      "title": "Amelie",
+      "actors": [
+        {
+          "id": "0",
+          "firstName": "Audrey",
+          "lastName": "Tautou"
+        },
+        {
+          "id": "1",
+          "firstName": "Mathieu",
+          "lastName": "Kassovitz"
+        }
+      ]
+    }
+  }
+}
+```
