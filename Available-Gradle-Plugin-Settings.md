@@ -191,6 +191,18 @@ kobby {
             // Postfix for entities interfaces
             postfix = null // String
 
+            // Inherit context interface in entity interface
+            // https://github.com/ermadmi78/kobby/issues/20
+            contextInheritanceEnabled = true
+
+            // Generate context access function in entity interface
+            // https://github.com/ermadmi78/kobby/issues/20
+            contextFunEnabled = false
+
+            // Context access function name in entity interface
+            // https://github.com/ermadmi78/kobby/issues/20
+            contextFunName = "__context"
+
             // Name of `withCurrentProjection` function in entity interface
             withCurrentProjectionFun = "__withCurrentProjection"
 
