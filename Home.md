@@ -9,6 +9,8 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
     * [GraphQL schema location](Gradle-GraphQL-Schema-Location)
     * [DSL entry point configuration](Gradle-DSL-entry-point-configuration)
     * [GraphQL scalar mapping](Gradle-GraphQL-Scalar-Mapping)
+* **Maven**
+    * [Available plugin settings](Available-Maven-Plugin-Settings)
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
