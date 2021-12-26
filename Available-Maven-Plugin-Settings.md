@@ -137,7 +137,8 @@ available plugin settings with default values in `pom.xml`:
 
                                 <!-- Configuration of DTO classes generation -->
                                 <dto>
-                                    <!-- Package name for DTO classes. Relative to root package name. -->
+                                    <!-- Package name for DTO classes. -->
+                                    <!-- Relative to root package name. -->
                                     <packageName>dto</packageName>
 
                                     <!-- Prefix of DTO classes -->
@@ -167,7 +168,8 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- to apply the same generation logic to DTO classes -->
                                     <applyPrimaryKeys>false</applyPrimaryKeys>
 
-                                    <!-- Configuration of Jackson annotations generation for DTO classes -->
+                                    <!-- Configuration of Jackson annotations generation -->
+                                    <!-- for DTO classes -->
                                     <jackson>
                                         <!-- Is Jackson annotations generation enabled -->
                                         <!-- By default `true` if -->
