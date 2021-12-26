@@ -21,7 +21,7 @@ available plugin settings with default values in `pom.xml`:
                                 <!-- List of GraphQL schema files to generate Kobby DSL -->
                                 <!-- By default all `**/*.graphqls` files in `src/main/resources` -->
                                 <files>
-                                    <file>src/main/resources/io/github/ermadmi78/kobby/testcases/country.graphqls</file>
+                                    <file>src/main/resources/my/project/country.graphqls</file>
                                 </files>
 
                                 <!-- Configuration of schema files location scanning -->
@@ -160,7 +160,8 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- Postfix of DTO classes generated from GraphQL inputs -->
                                     <inputPostfix></inputPostfix>
 
-                                    <!-- Kobby can generate `equals` and `hashCode` functions for entities classes -->
+                                    <!-- Kobby can generate `equals` and `hashCode` functions -->
+                                    <!-- for entities classes -->
                                     <!-- based on fields marked with `@primaryKey` directive. -->
                                     <!-- This parameter provides an ability -->
                                     <!-- to apply the same generation logic to DTO classes -->
@@ -169,20 +170,25 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- Configuration of Jackson annotations generation for DTO classes -->
                                     <jackson>
                                         <!-- Is Jackson annotations generation enabled -->
-                                        <!-- By default `true` if `com.fasterxml.jackson.core:jackson-annotations` -->
+                                        <!-- By default `true` if -->
+                                        <!-- `com.fasterxml.jackson.core:jackson-annotations` -->
                                         <!-- artifact is in the project dependencies -->
                                         <enabled>true</enabled>
 
-                                        <!-- Customize the @JsonTypeInfo annotation's `use` property. -->
+                                        <!-- Customize the @JsonTypeInfo -->
+                                        <!-- annotation's `use` property. -->
                                         <typeInfoUse>NAME</typeInfoUse>
 
-                                        <!-- Customize the @JsonTypeInfo annotation's `include` property. -->
+                                        <!-- Customize the @JsonTypeInfo -->
+                                        <!-- annotation's `include` property. -->
                                         <typeInfoInclude>PROPERTY</typeInfoInclude>
 
-                                        <!-- Customize the @JsonTypeInfo annotation's `property` property. -->
+                                        <!-- Customize the @JsonTypeInfo -->
+                                        <!-- annotation's `property` property. -->
                                         <typeInfoProperty>__typename</typeInfoProperty>
 
-                                        <!-- Customize the @JsonInclude annotation's `value` property. -->
+                                        <!-- Customize the @JsonInclude -->
+                                        <!-- annotation's `value` property. -->
                                         <jsonInclude>NON_ABSENT</jsonInclude>
                                     </jackson>
 
@@ -207,7 +213,8 @@ available plugin settings with default values in `pom.xml`:
                                         <!-- Is helper DTO classes generation enabled -->
                                         <enabled>true</enabled>
 
-                                        <!-- Package name for helper DTO classes relative to DTO package name -->
+                                        <!-- Package name for helper DTO classes -->
+                                        <!-- relative to DTO package name -->
                                         <packageName>graphql</packageName>
 
                                         <!-- Prefix for helper DTO classes -->
@@ -223,7 +230,8 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- Is entities interfaces generation enabled -->
                                     <enabled>true</enabled>
 
-                                    <!-- Package name for entities interfaces relative to root package name -->
+                                    <!-- Package name for entities interfaces -->
+                                    <!-- relative to root package name -->
                                     <packageName>entity</packageName>
 
                                     <!-- Prefix for entities interfaces -->
@@ -245,7 +253,9 @@ available plugin settings with default values in `pom.xml`:
                                     <contextFunName>__context</contextFunName>
 
                                     <!-- Name of `withCurrentProjection` function in entity interface -->
-                                    <withCurrentProjectionFun>__withCurrentProjection</withCurrentProjectionFun>
+                                    <withCurrentProjectionFun>
+                                        __withCurrentProjection
+                                    </withCurrentProjectionFun>
 
                                     <!-- Configuration of DSL Entity Projection interfaces generation -->
                                     <projection>
@@ -287,7 +297,9 @@ available plugin settings with default values in `pom.xml`:
                                         <qualifiedProjectionPrefix></qualifiedProjectionPrefix>
 
                                         <!-- Postfix for qualified projection interface -->
-                                        <qualifiedProjectionPostfix>QualifiedProjection</qualifiedProjectionPostfix>
+                                        <qualifiedProjectionPostfix>
+                                            QualifiedProjection
+                                        </qualifiedProjectionPostfix>
 
                                         <!-- Prefix for qualification functions -->
                                         <onPrefix>__on</onPrefix>
@@ -369,7 +381,8 @@ available plugin settings with default values in `pom.xml`:
                                 <!-- Configuration of resolver interfaces generation -->
                                 <resolver>
                                     <!-- Is resolver interfaces generation enabled -->
-                                    <!-- By default `true` if `com.graphql-java-kickstart:graphql-java-tools` -->
+                                    <!-- By default `true` if -->
+                                    <!-- `com.graphql-java-kickstart:graphql-java-tools` -->
                                     <!-- artifact is in the project dependencies -->
                                     <enabled>true</enabled>
 
@@ -379,7 +392,8 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- artifact is in the project dependencies -->
                                     <publisherEnabled>true</publisherEnabled>
 
-                                    <!-- Package name for resolver interfaces relative to root package name -->
+                                    <!-- Package name for resolver interfaces -->
+                                    <!-- relative to root package name -->
                                     <packageName>resolver</packageName>
 
                                     <!-- Prefix for resolver interfaces -->
