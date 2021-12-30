@@ -26,7 +26,7 @@ available plugin settings with default values in `pom.xml`:
 
                                 <!-- Configuration of schema files location scanning -->
                                 <scan>
-                                    <!-- Configuration of schema files location scanning -->
+                                    <!-- Root directory to scan schema files -->
                                     <dir>src/main/resources</dir>
 
                                     <!-- List of ANT style include patterns to scan schema files -->

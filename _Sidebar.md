@@ -6,6 +6,7 @@
     * [GraphQL scalar mapping](Gradle-GraphQL-Scalar-Mapping)
 * **Maven**
     * [Available plugin settings](Available-Maven-Plugin-Settings)
+    * [GraphQL schema location](Maven-GraphQL-Schema-Location)
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
