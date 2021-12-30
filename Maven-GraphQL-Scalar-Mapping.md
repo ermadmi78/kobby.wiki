@@ -18,8 +18,9 @@ Boolean|kotlin.Boolean
 ## Custom mapping
 
 You can configure your own mapping or override default mapping by means of `kotlin.scalars` section of plugin execution
-configuration. The example below maps `Date` scalar to `java.time.LocalDate` class and `JSON` scalar
-to `Map<String, Any?>` class.
+configuration.
+
+The example below maps `Date` scalar to `java.time.LocalDate` class and `JSON` scalar to `Map<String, Any?>` class.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
