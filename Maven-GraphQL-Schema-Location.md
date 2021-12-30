@@ -84,7 +84,7 @@ the `scan` section to customize your search parameters:
 * `dir` is the root directory to scan. By default, is `src/main/resources`.
 * `includes` is the list
   of [ANT style patterns](https://codehaus-plexus.github.io/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html)
-  for including matching files. By default, is `listOf("**/*.graphqls")`.
+  for including matching files. By default, is `**/*.graphqls`.
 * `excludes` is the list
   of [ANT style patterns](https://codehaus-plexus.github.io/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html)
   to exclude matching files. By default, is empty.
