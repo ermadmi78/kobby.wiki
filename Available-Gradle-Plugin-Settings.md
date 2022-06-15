@@ -322,7 +322,8 @@ kobby {
                 // Postfix for Ktor adapter classes
                 postfix = "KtorAdapter"
 
-                // Default receive message timeout in milliseconds for subscriptions in Ktor composite adapter
+                // Default receive message timeout in milliseconds 
+                // for subscriptions in Ktor composite adapter
                 // https://github.com/ermadmi78/kobby/issues/23
                 receiveTimeoutMillis = null
             }
