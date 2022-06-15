@@ -125,39 +125,39 @@ kobby {
 
 All available constants:
 
-Constant|Kotlin Type
---------|-----------
-typeAny|kotlin.Any
-typeNumber|kotlin.Number
-typeByte|kotlin.Byte
-typeShort|kotlin.Short
-typeInt|kotlin.Int
-typeLong|kotlin.Long
-typeFloat|kotlin.Float
-typeDouble|kotlin.Double
-typeChar|kotlin.Char
-typeString|kotlin.String
-typeCharSequence|kotlin.CharSequence
-typeBoolean|kotlin.Boolean
-typeEnum|kotlin.Enum
-typeThrowable|kotlin.Throwable
-typeComparable|kotlin.Comparable
-typeIterable|kotlin.collections.Iterable
-typeCollection|kotlin.collections.Collection
-typeList|kotlin.collections.List
-typeSet|kotlin.collections.Set
-typeMap|kotlin.collections.Map
-typeMutableIterable|kotlin.collections.MutableIterable
-typeMutableCollection|kotlin.collections.MutableCollection
-typeMutableList|kotlin.collections.MutableList
-typeMutableSet|kotlin.collections.MutableSet
-typeMutableMap|kotlin.collections.MutableMap
-typeArray|kotlin.Array
-typeBooleanArray|kotlin.BooleanArray
-typeByteArray|kotlin.ByteArray
-typeCharArray|kotlin.CharArray
-typeShortArray|kotlin.ShortArray
-typeIntArray|kotlin.IntArray
-typeLongArray|kotlin.LongArray
-typeFloatArray|kotlin.FloatArray
-typeDoubleArray|kotlin.DoubleArray
+| Constant              | Kotlin Type                          |
+|-----------------------|--------------------------------------|
+| typeAny               | kotlin.Any                           |
+| typeNumber            | kotlin.Number                        |
+| typeByte              | kotlin.Byte                          |
+| typeShort             | kotlin.Short                         |
+| typeInt               | kotlin.Int                           |
+| typeLong              | kotlin.Long                          |
+| typeFloat             | kotlin.Float                         |
+| typeDouble            | kotlin.Double                        |
+| typeChar              | kotlin.Char                          |
+| typeString            | kotlin.String                        |
+| typeCharSequence      | kotlin.CharSequence                  |
+| typeBoolean           | kotlin.Boolean                       |
+| typeEnum              | kotlin.Enum                          |
+| typeThrowable         | kotlin.Throwable                     |
+| typeComparable        | kotlin.Comparable                    |
+| typeIterable          | kotlin.collections.Iterable          |
+| typeCollection        | kotlin.collections.Collection        |
+| typeList              | kotlin.collections.List              |
+| typeSet               | kotlin.collections.Set               |
+| typeMap               | kotlin.collections.Map               |
+| typeMutableIterable   | kotlin.collections.MutableIterable   |
+| typeMutableCollection | kotlin.collections.MutableCollection |
+| typeMutableList       | kotlin.collections.MutableList       |
+| typeMutableSet        | kotlin.collections.MutableSet        |
+| typeMutableMap        | kotlin.collections.MutableMap        |
+| typeArray             | kotlin.Array                         |
+| typeBooleanArray      | kotlin.BooleanArray                  |
+| typeByteArray         | kotlin.ByteArray                     |
+| typeCharArray         | kotlin.CharArray                     |
+| typeShortArray        | kotlin.ShortArray                    |
+| typeIntArray          | kotlin.IntArray                      |
+| typeLongArray         | kotlin.LongArray                     |
+| typeFloatArray        | kotlin.FloatArray                    |
+| typeDoubleArray       | kotlin.DoubleArray                   |
