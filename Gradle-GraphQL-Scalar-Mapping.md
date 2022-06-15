@@ -5,15 +5,15 @@ data types.
 
 Kobby provides default mapping for some scalars:
 
-GraphQL Scalar|Kotlin Type
---------------|-----------
-ID|kotlin.Long
-Int|kotlin.Int
-Long|kotlin.Long
-Float|kotlin.Double
-Double|kotlin.Double
-String|kotlin.String
-Boolean|kotlin.Boolean
+| GraphQL Scalar | Kotlin Type    |
+|----------------|----------------|
+| ID             | kotlin.Long    |
+| Int            | kotlin.Int     |
+| Long           | kotlin.Long    |
+| Float          | kotlin.Double  |
+| Double         | kotlin.Double  |
+| String         | kotlin.String  |
+| Boolean        | kotlin.Boolean |
 
 ## Custom mapping
 
