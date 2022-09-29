@@ -378,6 +378,10 @@ available plugin settings with default values in `pom.xml`:
                                         <!-- Postfix for Ktor adapter classes -->
                                         <postfix>KtorAdapter</postfix>
 
+                                        <!-- Is dynamic HTTP headers in Ktor adapters supported -->
+                                        <!-- https://github.com/ermadmi78/kobby/issues/26 -->
+                                        <dynamicHttpHeaders>false</dynamicHttpHeaders>
+
                                         <!-- Default receive message timeout in milliseconds -->
                                         <!-- for subscriptions in Ktor composite adapter -->
                                         <!-- https://github.com/ermadmi78/kobby/issues/23 -->
