@@ -243,12 +243,16 @@ available plugin settings with default values in `pom.xml`:
                                     <postfix></postfix>
 
                                     <!-- Inherit context interface in entity interface -->
+                                    <!-- Default false since release 2.0.0 -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/20 -->
-                                    <contextInheritanceEnabled>true</contextInheritanceEnabled>
+                                    <!-- https://github.com/ermadmi78/kobby/issues/29 -->
+                                    <contextInheritanceEnabled>false</contextInheritanceEnabled>
 
                                     <!-- Generate context access function in entity interface -->
+                                    <!-- Default true since release 2.0.0 -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/20 -->
-                                    <contextFunEnabled>false</contextFunEnabled>
+                                    <!-- https://github.com/ermadmi78/kobby/issues/29 -->
+                                    <contextFunEnabled>true</contextFunEnabled>
 
                                     <!-- Context access function name in entity interface -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/20 -->
@@ -379,8 +383,10 @@ available plugin settings with default values in `pom.xml`:
                                         <postfix>KtorAdapter</postfix>
 
                                         <!-- Is dynamic HTTP headers in Ktor adapters supported -->
+                                        <!-- Default true since release 2.0.0 -->
                                         <!-- https://github.com/ermadmi78/kobby/issues/26 -->
-                                        <dynamicHttpHeaders>false</dynamicHttpHeaders>
+                                        <!-- https://github.com/ermadmi78/kobby/issues/30 -->
+                                        <dynamicHttpHeaders>true</dynamicHttpHeaders>
 
                                         <!-- Default receive message timeout in milliseconds -->
                                         <!-- for subscriptions in Ktor composite adapter -->

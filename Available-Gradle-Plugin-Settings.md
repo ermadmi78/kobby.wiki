@@ -193,11 +193,13 @@ kobby {
 
             // Inherit context interface in entity interface
             // https://github.com/ermadmi78/kobby/issues/20
-            contextInheritanceEnabled = true
+            // https://github.com/ermadmi78/kobby/issues/29
+            contextInheritanceEnabled = false // since release 2.0.0
 
             // Generate context access function in entity interface
             // https://github.com/ermadmi78/kobby/issues/20
-            contextFunEnabled = false
+            // https://github.com/ermadmi78/kobby/issues/29
+            contextFunEnabled = true // since release 2.0.0
 
             // Context access function name in entity interface
             // https://github.com/ermadmi78/kobby/issues/20
@@ -324,7 +326,8 @@ kobby {
 
                 // Is dynamic HTTP headers in Ktor adapters supported
                 // https://github.com/ermadmi78/kobby/issues/26
-                dynamicHttpHeaders = false
+                // https://github.com/ermadmi78/kobby/issues/30
+                dynamicHttpHeaders = true // since release 2.0.0
 
                 // Default receive message timeout in milliseconds 
                 // for subscriptions in Ktor composite adapter
