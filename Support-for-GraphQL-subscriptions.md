@@ -108,11 +108,15 @@ interface FilmProjection {
 **Entity:**
 
 ```kotlin
-interface Subscription : ExampleContext {
+interface Subscription {
+    fun __context(): ExampleContext
+
     val filmCreated: Film
 }
 
-interface Film : ExampleContext {
+interface Film {
+    fun __context(): ExampleContext
+
     val title: String
 }
 ```
