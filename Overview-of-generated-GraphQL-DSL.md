@@ -89,7 +89,9 @@ type, defined in the schema, the corresponding "entity" interface is the `Query`
 file (just before the `QueryProjection` interface):
 
 ```kotlin
-interface Query : ExampleContext {
+interface Query {
+    fun __context(): ExampleContext
+
     val filmCount: Int
 }
 ```
@@ -104,10 +106,10 @@ val response: Query = context.query {
 println("Film count: ${response.filmCount}")
 ```
 
-Note, that the `Query` interface extends `ExampleContext` interface. So, every "entity" interface that Kobby generates
-is an entry point for new GraphQL queries, mutations, and subscriptions (see more
-details [here](https://github.com/ermadmi78/kobby/issues/20)). This enables us to use
-Kotlin [extension functions](https://kotlinlang.org/docs/extensions.html) for smart customization of the generated DSL.
+Note, that the `Query` interface contains the `__context()` function that returns instance of the `ExampleContext`
+interface. So, every "entity" interface that Kobby generates contains an entry point for new GraphQL queries, mutations,
+and subscriptions. This enables us to use Kotlin [extension functions](https://kotlinlang.org/docs/extensions.html) for
+smart customization of the generated DSL.
 
 ## Adapter
 
@@ -265,16 +267,22 @@ fun main() = runBlocking {
 ### Entity graph
 
 ```kotlin
-interface Query : ExampleContext {
+interface Query {
+    fun __context(): ExampleContext
+
     val films: List<Film>
 }
 
-interface Film : ExampleContext {
+interface Film {
+    fun __context(): ExampleContext
+
     val title: String
     val actors: List<Actor>
 }
 
-interface Actor : ExampleContext {
+interface Actor {
+    fun __context(): ExampleContext
+
     val firstName: String
     val lastName: String?
 }
