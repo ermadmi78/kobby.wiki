@@ -134,20 +134,28 @@ fun main() = runBlocking {
 In the entity graph, the entity `Shape` is the base interface for entities of inherited types:
 
 ```kotlin
-interface Query : ExampleContext {
+interface Query {
+    fun __context(): ExampleContext
+
     val shapes: List<Shape>
 }
 
-interface Shape : ExampleContext {
+interface Shape {
+    fun __context(): ExampleContext
+
     val background: String
 }
 
-interface Circle : ExampleContext, Shape {
+interface Circle : Shape {
+    override fun __context(): ExampleContext
+
     override val background: String
     val radius: Int
 }
 
-interface Rectangle : ExampleContext, Shape {
+interface Rectangle : Shape {
+    override fun __context(): ExampleContext
+
     override val background: String
     val width: Int
     val height: Int
@@ -343,17 +351,25 @@ fun main() = runBlocking {
 ### Entity
 
 ```kotlin
-interface Query : ExampleContext {
+interface Query {
+    fun __context(): ExampleContext
+
     val shapes: List<Shape>
 }
 
-interface Shape : ExampleContext
+interface Shape {
+    fun __context(): ExampleContext
+}
 
-interface Circle : ExampleContext, Shape {
+interface Circle : Shape {
+    override fun __context(): ExampleContext
+
     val radius: Int
 }
 
-interface Rectangle : ExampleContext, Shape {
+interface Rectangle : Shape {
+    override fun __context(): ExampleContext
+
     val width: Int
     val height: Int
 }
