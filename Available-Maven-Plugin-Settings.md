@@ -133,6 +133,10 @@ available plugin settings with default values in `pom.xml`:
 
                                     <!-- Name of `subscription` function in `Context` interface -->
                                     <subscription>subscription</subscription>
+
+                                    <!-- Is generation of the commit function enabled for subscription -->
+                                    <!-- https://github.com/ermadmi78/kobby/issues/31 -->
+                                    <commitEnabled>false</commitEnabled>                                    
                                 </context>
 
                                 <!-- Configuration of DTO classes generation -->

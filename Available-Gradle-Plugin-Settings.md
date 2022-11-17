@@ -93,6 +93,10 @@ kobby {
 
             // Name of `subscription` function in `Context` interface
             subscription = "subscription"
+
+            // Is generation of the commit function enabled for subscription
+            // https://github.com/ermadmi78/kobby/issues/31
+            commitEnabled = false
         }
 
         // Configuration of DTO classes generation
