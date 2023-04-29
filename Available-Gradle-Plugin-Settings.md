@@ -130,7 +130,8 @@ kobby {
             applyPrimaryKeys = false
 
             // Configuration of Kotlinx Serialization support for DTO classes.
-            // Note that Kotlinx serialization and Jackson serialization are not supported simultaneously.
+            // Note that Kotlinx serialization and Jackson serialization
+            // are not supported simultaneously.
             serialization {
                 // Is Kotlinx Serialization enabled.
                 // By default, `true` if `org.jetbrains.kotlinx:kotlinx-serialization-json`
@@ -152,7 +153,8 @@ kobby {
             }
 
             // Configuration of Jackson annotations generation for DTO classes
-            // Note that Kotlinx serialization and Jackson serialization are not supported simultaneously. 
+            // Note that Kotlinx serialization and Jackson serialization
+            // are not supported simultaneously.
             jackson {
                 // Is Jackson annotations generation enabled
                 // By default `true` if `com.fasterxml.jackson.core:jackson-annotations`
