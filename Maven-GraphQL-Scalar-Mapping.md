@@ -77,6 +77,15 @@ The example below maps `Date` scalar to `java.time.LocalDate` class and `JSON` s
                                                 <nullable>true</nullable>
                                             </generic>
                                         </generics>
+
+                                        <!-- Example of Kotlinx Serializer configuration -->
+                                        <serializer>
+                                            <!-- Serializer package name -->
+                                            <packageName>my.serializer</packageName>
+
+                                            <!-- Serializer class name -->
+                                            <className>MySerializer</className>
+                                        </serializer>
                                     </JSON>
                                 </scalars>
                             </kotlin>
