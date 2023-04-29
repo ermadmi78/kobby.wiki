@@ -129,7 +129,32 @@ kobby {
             // This parameter provides an ability to apply the same generation logic to DTO classes
             applyPrimaryKeys = false
 
+            // Configuration of Kotlinx Serialization support for DTO classes.
+            // Note that Kotlinx serialization and Jackson serialization
+            // are not supported simultaneously.
+            serialization {
+                // Is Kotlinx Serialization enabled.
+                // By default, `true` if `org.jetbrains.kotlinx:kotlinx-serialization-json`
+                // artifact is in the project dependencies.
+                enabled = true
+
+                // Name of the class descriptor property for polymorphic serialization.
+                classDiscriminator = "__typename"
+
+                // Specifies whether encounters of unknown properties in the input JSON
+                // should be ignored instead of throwing SerializationException.
+                ignoreUnknownKeys = true
+
+                // Specifies whether default values of Kotlin properties should be encoded to JSON.
+                encodeDefaults = false
+
+                // Specifies whether resulting JSON should be pretty-printed.
+                prettyPrint = false
+            }
+
             // Configuration of Jackson annotations generation for DTO classes
+            // Note that Kotlinx serialization and Jackson serialization 
+            // are not supported simultaneously.
             jackson {
                 // Is Jackson annotations generation enabled
                 // By default `true` if `com.fasterxml.jackson.core:jackson-annotations`
@@ -195,14 +220,10 @@ kobby {
             // Postfix for entities interfaces
             postfix = null // String
 
-            // Inherit context interface in entity interface
-            // https://github.com/ermadmi78/kobby/issues/20
-            // https://github.com/ermadmi78/kobby/issues/29
-            contextInheritanceEnabled = false // since release 2.0.0
-
             // Generate context access function in entity interface
             // https://github.com/ermadmi78/kobby/issues/20
             // https://github.com/ermadmi78/kobby/issues/29
+            // https://github.com/ermadmi78/kobby/issues/35
             contextFunEnabled = true // since release 2.0.0
 
             // Context access function name in entity interface
@@ -327,11 +348,6 @@ kobby {
 
                 // Postfix for Ktor adapter classes
                 postfix = "KtorAdapter"
-
-                // Is dynamic HTTP headers in Ktor adapters supported
-                // https://github.com/ermadmi78/kobby/issues/26
-                // https://github.com/ermadmi78/kobby/issues/30
-                dynamicHttpHeaders = true // since release 2.0.0
 
                 // Default receive message timeout in milliseconds 
                 // for subscriptions in Ktor composite adapter

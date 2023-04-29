@@ -94,6 +94,15 @@ available plugin settings with default values in `pom.xml`:
                                                 <nullable>true</nullable>
                                             </generic>
                                         </generics>
+
+                                        <!-- Example of Kotlinx Serializer configuration -->
+                                        <serializer>
+                                            <!-- Serializer package name -->
+                                            <packageName>my.serializer</packageName>
+
+                                            <!-- Serializer class name -->
+                                            <className>MySerializer</className>
+                                        </serializer>
                                     </JSON>
                                 </scalars>
 
@@ -136,7 +145,7 @@ available plugin settings with default values in `pom.xml`:
 
                                     <!-- Is generation of the commit function enabled for subscription -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/31 -->
-                                    <commitEnabled>false</commitEnabled>                                    
+                                    <commitEnabled>false</commitEnabled>
                                 </context>
 
                                 <!-- Configuration of DTO classes generation -->
@@ -172,8 +181,39 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- to apply the same generation logic to DTO classes -->
                                     <applyPrimaryKeys>false</applyPrimaryKeys>
 
+                                    <!-- Configuration of Kotlinx Serialization support -->
+                                    <!-- for DTO classes -->
+                                    <!-- Note that Kotlinx serialization and Jackson serialization -->
+                                    <!-- are not supported simultaneously -->
+                                    <serialization>
+                                        <!-- Is Kotlinx Serialization enabled -->
+                                        <!-- By default, `true` if -->
+                                        <!-- `org.jetbrains.kotlinx:kotlinx-serialization-json` -->
+                                        <!-- artifact is in the project dependencies -->
+                                        <enabled>true</enabled>
+
+                                        <!-- Name of the class descriptor property -->
+                                        <!-- for polymorphic serialization -->
+                                        <classDiscriminator>__typename</classDiscriminator>
+
+                                        <!-- Specifies whether encounters of unknown properties -->
+                                        <!-- in the input JSON should be ignored -->
+                                        <!-- instead of throwing SerializationException -->
+                                        <ignoreUnknownKeys>true</ignoreUnknownKeys>
+
+                                        <!-- Specifies whether default values of Kotlin properties -->
+                                        <!-- should be encoded to JSON -->
+                                        <encodeDefaults>false</encodeDefaults>
+
+                                        <!-- Specifies whether resulting JSON -->
+                                        <!-- should be pretty-printed -->
+                                        <prettyPrint>false</prettyPrint>
+                                    </serialization>
+
                                     <!-- Configuration of Jackson annotations generation -->
                                     <!-- for DTO classes -->
+                                    <!-- Note that Kotlinx serialization and Jackson serialization -->
+                                    <!-- are not supported simultaneously -->
                                     <jackson>
                                         <!-- Is Jackson annotations generation enabled -->
                                         <!-- By default `true` if -->
@@ -246,16 +286,11 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- Postfix for entities interfaces -->
                                     <postfix></postfix>
 
-                                    <!-- Inherit context interface in entity interface -->
-                                    <!-- Default false since release 2.0.0 -->
-                                    <!-- https://github.com/ermadmi78/kobby/issues/20 -->
-                                    <!-- https://github.com/ermadmi78/kobby/issues/29 -->
-                                    <contextInheritanceEnabled>false</contextInheritanceEnabled>
-
                                     <!-- Generate context access function in entity interface -->
                                     <!-- Default true since release 2.0.0 -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/20 -->
                                     <!-- https://github.com/ermadmi78/kobby/issues/29 -->
+                                    <!-- https://github.com/ermadmi78/kobby/issues/35 -->
                                     <contextFunEnabled>true</contextFunEnabled>
 
                                     <!-- Context access function name in entity interface -->
@@ -385,12 +420,6 @@ available plugin settings with default values in `pom.xml`:
 
                                         <!-- Postfix for Ktor adapter classes -->
                                         <postfix>KtorAdapter</postfix>
-
-                                        <!-- Is dynamic HTTP headers in Ktor adapters supported -->
-                                        <!-- Default true since release 2.0.0 -->
-                                        <!-- https://github.com/ermadmi78/kobby/issues/26 -->
-                                        <!-- https://github.com/ermadmi78/kobby/issues/30 -->
-                                        <dynamicHttpHeaders>true</dynamicHttpHeaders>
 
                                         <!-- Default receive message timeout in milliseconds -->
                                         <!-- for subscriptions in Ktor composite adapter -->
