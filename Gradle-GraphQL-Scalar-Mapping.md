@@ -161,3 +161,23 @@ All available constants:
 | typeLongArray         | kotlin.LongArray                     |
 | typeFloatArray        | kotlin.FloatArray                    |
 | typeDoubleArray       | kotlin.DoubleArray                   |
+
+## Custom Kotlinx Serializers
+
+You can configure
+a [custom serializer](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serializers.md#custom-serializers)
+to any type associated with a scalar (see [Kotlinx Serialization support](Gradle-Kotlinx-Serialization-Support)):
+
+```kotlin
+kobby {
+    kotlin {
+        scalars = mapOf(
+            "Date" to typeOf("java.time", "LocalDate")
+                .serializer(
+                    "io.github.ermadmi78.kobby.cinema.api.kobby.kotlin.dto", // package name
+                    "LocalDateSerializer" // class name
+                )
+        )
+    }
+}
+```
