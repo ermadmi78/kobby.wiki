@@ -161,8 +161,8 @@ public open class CinemaCompositeKtorAdapter(
 
 You can configure
 a [custom serializer](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serializers.md#custom-serializers)
-to any type [associated with a scalar](https://github.com/ermadmi78/kobby/wiki/Gradle-GraphQL-Scalar-Mapping). For
-example, let's define a `Date` scalar in our schema and associate it with a `java.time.LocalDate`.
+to any type [associated with a scalar](Gradle-GraphQL-Scalar-Mapping). For example, let's define a `Date` scalar in our
+schema and associate it with a `java.time.LocalDate`.
 
 ```graphql
 scalar Date
@@ -188,7 +188,7 @@ object LocalDateSerializer : KSerializer<LocalDate> {
 
 Second, we must bind `java.time.LocalDate` to `Date` scalar and set up `LocalDateSerializer` for it:
 
-**Gradle** (see [scalar mapping](https://github.com/ermadmi78/kobby/wiki/Gradle-GraphQL-Scalar-Mapping))
+**Gradle** (see [scalar mapping](Gradle-GraphQL-Scalar-Mapping))
 
 ```kotlin
 kobby {
