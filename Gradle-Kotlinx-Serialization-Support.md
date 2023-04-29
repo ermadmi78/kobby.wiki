@@ -1,6 +1,6 @@
 Kobby
 supports [Kotlinx Serialization](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serialization-guide.md)
-to provide an ability to generate Multiplatform GraphQL DSL Client since release `3.0.0-beta.01`.
+to provide an ability to generate Multiplatform GraphQL DSL Client since release `3.0.0`.
 
 ### Examples
 
@@ -8,7 +8,7 @@ to provide an ability to generate Multiplatform GraphQL DSL Client since release
 
 ### Requirements
 
-- Kobby at least version 3.0.0-beta.01 is required.
+- Kobby at least version 3.0.0 is required.
 - Gradle at least version 8.0 is required.
 - Kotlin at least version 1.8.0 is required.
 - Kotlinx Serialization at least 1.5.0 is required.
@@ -25,7 +25,7 @@ and [configure serialization plugin](https://github.com/Kotlin/kotlinx.serializa
 plugins {
     kotlin("jvm") version "1.8.20"
     kotlin("plugin.serialization") version "1.8.20"
-    id("io.github.ermadmi78.kobby") version "3.0.0-beta.01"
+    id("io.github.ermadmi78.kobby") version "3.0.0"
 }
 
 dependencies {
@@ -176,7 +176,7 @@ First, we must write custom serializer for `java.time.LocalDate`:
 
 ```kotlin
 object LocalDateSerializer : KSerializer<LocalDate> {
-    override val descriptor: SerialDescriptor = 
+    override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("LocalDate", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: LocalDate) =
