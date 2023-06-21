@@ -185,6 +185,15 @@ kobby {
                 // Postfix of DTO builder classes
                 postfix = "Builder"
 
+                // Name of DTO based "toBuilder" function for DTO classes
+                toBuilderFun = "toBuilder"
+
+                // Name of builder based "toDto" function for DTO classes
+                toDtoFun = "toDto"
+
+                // Name of builder based "toInput" function for DTO input classes
+                toInputFun = "toInput"                
+
                 // Name of builder based `copy` function for DTO classes
                 copyFun = "copy"
             }

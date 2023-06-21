@@ -249,6 +249,15 @@ available plugin settings with default values in `pom.xml`:
                                         <!-- Postfix of DTO builder classes -->
                                         <postfix>Builder</postfix>
 
+                                        <!-- Name of DTO based "toBuilder" function for DTO classes -->
+                                        <toBuilderFun>toBuilder</toBuilderFun>
+
+                                        <!-- Name of builder based "toDto" function for DTO classes -->
+                                        <toDtoFun>toDto</toDtoFun>
+
+                                        <!-- Name of builder based "toInput" function for DTO input classes -->
+                                        <toInputFun>toInput</toInputFun>                                        
+
                                         <!-- Name of builder based `copy` function for DTO classes -->
                                         <copyFun>copy</copyFun>
                                     </builder>

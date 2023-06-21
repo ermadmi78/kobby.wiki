@@ -185,8 +185,8 @@ data class QueryDto @JsonCreator constructor(
 )
 ```
 
-Kobby does not currently support [Kotlin Serialization](https://github.com/Kotlin/kotlinx.serialization), but support is
-planned for [future releases](https://github.com/ermadmi78/kobby/issues/7).
+Kobby also [supports](Gradle-Kotlinx-Serialization-Support.md) Kotlinx Serialization since
+release [3.0.0](https://github.com/ermadmi78/kobby/releases/tag/3.0.0).
 
 ## Complex graph query
 
