@@ -52,9 +52,6 @@ available plugin settings with default values in `pom.xml`:
 
                                     <!-- Name of `selection' directive -->
                                     <selection>selection</selection>
-
-                                    <!-- Name of `resolve` directive -->
-                                    <resolve>resolve</resolve>
                                 </directive>
                             </schema>
 
@@ -434,44 +431,10 @@ available plugin settings with default values in `pom.xml`:
                                         <!-- Default receive message timeout in milliseconds -->
                                         <!-- for subscriptions in Ktor composite adapter -->
                                         <!-- https://github.com/ermadmi78/kobby/issues/23 -->
-                                        <receiveTimeoutMillis>null</receiveTimeoutMillis>
+                                        <!-- https://github.com/ermadmi78/kobby/issues/40 -->
+                                        <receiveTimeoutMillis>10000</receiveTimeoutMillis>
                                     </ktor>
                                 </adapter>
-
-                                <!-- Configuration of resolver interfaces generation -->
-                                <resolver>
-                                    <!-- Is resolver interfaces generation enabled -->
-                                    <!-- By default `true` if -->
-                                    <!-- `com.graphql-java-kickstart:graphql-java-tools` -->
-                                    <!-- artifact is in the project dependencies -->
-                                    <enabled>true</enabled>
-
-                                    <!-- Is wrap subscription resolver functions result -->
-                                    <!-- in `org.reactivestreams.Publisher` -->
-                                    <!-- By default `true` if `org.reactivestreams:reactive-streams` -->
-                                    <!-- artifact is in the project dependencies -->
-                                    <publisherEnabled>true</publisherEnabled>
-
-                                    <!-- Package name for resolver interfaces -->
-                                    <!-- relative to root package name -->
-                                    <packageName>resolver</packageName>
-
-                                    <!-- Prefix for resolver interfaces -->
-                                    <!-- By default is capitalized context name -->
-                                    <prefix></prefix>
-
-                                    <!-- Postfix for resolver interfaces -->
-                                    <postfix>Resolver</postfix>
-
-                                    <!-- Name for parent object argument -->
-                                    <!-- By default, is de-capitalized name of parent object type -->
-                                    <argument></argument>
-
-                                    <!-- If not null, Kobby will generate default implementation for -->
-                                    <!-- functions in resolver interfaces that looks like: -->
-                                    <!-- TODO("$toDoMessage") -->
-                                    <toDoMessage></toDoMessage>
-                                </resolver>
                             </kotlin>
                         </configuration>
                     </execution>

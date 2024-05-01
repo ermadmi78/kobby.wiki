@@ -1,3 +1,6 @@
+**NOTE: GraphQL Java Kickstart [is not supported](https://github.com/ermadmi78/kobby/issues/39)
+since [release 4.0.0](https://github.com/ermadmi78/kobby/releases/tag/4.0.0)**
+
 Kobby is focused on client-side development but provides little support of
 server-side [GraphQL Java Kickstart](https://github.com/graphql-java-kickstart) library. You can generate resolver
 interfaces by GraphQL schema by means of Kobby Plugin.
