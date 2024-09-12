@@ -178,6 +178,26 @@ available plugin settings with default values in `pom.xml`:
                                     <!-- to apply the same generation logic to DTO classes -->
                                     <applyPrimaryKeys>false</applyPrimaryKeys>
 
+                                    <!-- Generate immutable DTO class  -->
+                                    <!-- if number of GraphQL type fields <= property value. -->
+                                    <!-- Otherwise, generate a mutable DTO class. -->
+                                    <!-- Set the property value to 0 -->
+                                    <!-- to always generate mutable DTO classes. -->
+                                    <!-- https://github.com/ermadmi78/kobby/issues/43 -->
+                                    <maxNumberOfFieldsForImmutableDtoClass>
+                                        245
+                                    </maxNumberOfFieldsForImmutableDtoClass>
+
+                                    <!-- Generate immutable Input class -->
+                                    <!-- if number of GraphQL Input type fields <= property value. -->
+                                    <!-- Otherwise, generate a mutable Input class. -->
+                                    <!-- Set the property value to 0 -->
+                                    <!-- to always generate mutable Input classes. -->
+                                    <!-- https://github.com/ermadmi78/kobby/issues/43 -->
+                                    <maxNumberOfFieldsForImmutableInputClass>
+                                        245
+                                    </maxNumberOfFieldsForImmutableInputClass>
+
                                     <!-- Configuration of Kotlinx Serialization support -->
                                     <!-- for DTO classes -->
                                     <!-- Note that Kotlinx serialization and Jackson serialization -->
