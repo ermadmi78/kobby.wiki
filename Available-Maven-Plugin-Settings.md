@@ -315,6 +315,22 @@ available plugin settings with default values in `pom.xml`:
                             <!-- Postfix for entities interfaces -->
                             <postfix></postfix>
 
+                            <!-- GraphQL response errors access function generated for adapters with extended API. -->
+                            <!-- See `adapter.extendedApi` and `adapter.throwException` properties. -->
+                            <!-- To enable GraphQL error propagation to the entity layer, -->
+                            <!-- set `adapter.throwException` property to `false`. -->
+                            <!-- https://github.com/ermadmi78/kobby/issues/48 -->
+                            <!-- https://github.com/ermadmi78/kobby/issues/51 -->
+                            <errorsFunName>__errors</errorsFunName>
+
+                            <!-- GraphQL response extensions access function generated for adapters with extended API. -->
+                            <!-- See `adapter.extendedApi` property. -->
+                            <!-- To enable GraphQL extensions propagation to the entity layer, -->
+                            <!-- set `adapter.extendedApi` property to `true`. -->
+                            <!-- https://github.com/ermadmi78/kobby/issues/48 -->
+                            <!-- https://github.com/ermadmi78/kobby/issues/51 -->
+                            <extensionsFunName>__extensions</extensionsFunName>
+
                             <!-- Generate context access function in entity interface -->
                             <!-- Default true since release 2.0.0 -->
                             <!-- https://github.com/ermadmi78/kobby/issues/20 -->
