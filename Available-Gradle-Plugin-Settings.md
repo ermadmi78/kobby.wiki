@@ -346,6 +346,16 @@ kobby {
 
         // Configuration of adapter classes generation
         adapter {
+            // Is extended adapter API (with GraphQL errors and extensions) enabled
+            // https://github.com/ermadmi78/kobby/issues/48
+            // https://github.com/ermadmi78/kobby/issues/51
+            extendedApi = false
+
+            // Throw exception when receiving non-empty GraphQL errors
+            // https://github.com/ermadmi78/kobby/issues/48
+            // https://github.com/ermadmi78/kobby/issues/51
+            throwException = true
+
             // Configuration of Ktor adapter classes generation
             ktor {
                 // Is simple Ktor adapter generation enabled
