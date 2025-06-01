@@ -398,6 +398,10 @@ available plugin settings with default values in `pom.xml`:
 
                                 <!-- Postfix for qualification functions -->
                                 <onPostfix></onPostfix>
+
+                                <!-- Enable notation without parentheses for projection field getters -->
+                                <!-- https://github.com/ermadmi78/kobby/issues/54 -->
+                                <enableNotationWithoutParentheses>false</enableNotationWithoutParentheses>
                             </projection>
 
                             <!-- Configuration of DSL Entity Selection interfaces generation -->

@@ -314,6 +314,10 @@ kobby {
 
                 // Postfix for qualification functions
                 onPostfix = null // String
+
+                // Enable notation without parentheses for projection field getters
+                // https://github.com/ermadmi78/kobby/issues/54
+                enableNotationWithoutParentheses = false
             }
 
             // Configuration of DSL Entity Selection interfaces generation
