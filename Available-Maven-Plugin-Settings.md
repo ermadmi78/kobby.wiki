@@ -446,6 +446,11 @@ available plugin settings with default values in `pom.xml`:
 
                             <!-- Postfix for inner fields in implementation classes -->
                             <innerPostfix></innerPostfix>
+
+                            <!-- Should getter methods of entity implementation classes -->
+                            <!-- check for availability of GraphQL projection? -->
+                            <!-- https://github.com/ermadmi78/kobby/issues/57 -->
+                            <projectionCheckingEnabled>true</projectionCheckingEnabled>
                         </impl>
 
                         <!-- Configuration of adapter classes generation -->

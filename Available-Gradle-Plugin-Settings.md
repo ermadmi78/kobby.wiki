@@ -362,6 +362,11 @@ kobby {
 
             // Postfix for inner fields in implementation classes
             innerPostfix = null // String
+
+            // Should getter methods of entity implementation classes
+            // check for availability of GraphQL projection?
+            // https://github.com/ermadmi78/kobby/issues/57
+            projectionCheckingEnabled = true
         }
 
         // Configuration of adapter classes generation
