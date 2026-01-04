@@ -42,6 +42,32 @@ kobby {
             // Name of `selection' directive
             selection = "selection"
         }
+
+        // GraphQL schema truncation configuration.
+        // https://github.com/ermadmi78/kobby/wiki/Gradle-GraphQL-Schema-Truncation
+        truncate {
+            // Print detailed schema truncation report to console.
+            reportEnabled = false
+
+            // Is Regex enabled in GraphQL schema truncation query.
+            // By default, a simplified Kobby Pattern is used.
+            regexEnabled = false
+
+            // Are patterns used in a GraphQL schema truncation query case sensitive.
+            caseSensitive = true
+
+            // A query used to truncate the GraphQL schema before generating code.
+            byQuery {
+                // Schema truncation query (GSEL)
+                // https://github.com/ermadmi78/kobby/wiki/Gradle-GraphQL-Schema-Exploration-Language
+            }
+        }
+
+        // Configuration of kobbySchemaAnalyze task to print a report to the console
+        // with all GraphQL types and fields that match the query.
+        analyze {
+            // https://github.com/ermadmi78/kobby/wiki/Gradle-GraphQL-Schema-Analysis-Tool
+        }
     }
 
     // Configuration of Kotlin DSL generation

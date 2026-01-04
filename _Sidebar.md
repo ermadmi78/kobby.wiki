@@ -5,12 +5,18 @@
     * [DSL entry point configuration](Gradle-DSL-entry-point-configuration)
     * [GraphQL scalar mapping](Gradle-GraphQL-Scalar-Mapping)
     * [Kotlinx Serialization support](Gradle-Kotlinx-Serialization-Support)
+    * [GraphQL Schema Truncation](Gradle-GraphQL-Schema-Truncation)
+    * [GraphQL Schema Analysis Tool](Gradle-GraphQL-Schema-Analysis-Tool)
+    * [GraphQL Schema Exploration Language](Gradle-GraphQL-Schema-Exploration-Language)
 * **Maven**
     * [Available plugin settings](Available-Maven-Plugin-Settings)
     * [GraphQL schema location](Maven-GraphQL-Schema-Location)
     * [DSL entry point configuration](Maven-DSL-entry-point-configuration)
     * [GraphQL scalar mapping](Maven-GraphQL-Scalar-Mapping)
     * [Kotlinx Serialization support](Maven-Kotlinx-Serialization-Support)
+    * [GraphQL Schema Truncation](Maven-GraphQL-Schema-Truncation)
+    * [GraphQL Schema Analysis Tool](Maven-GraphQL-Schema-Analysis-Tool)
+    * [GraphQL Schema Exploration Language](Maven-GraphQL-Schema-Exploration-Language)
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)

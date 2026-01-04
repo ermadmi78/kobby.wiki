@@ -55,6 +55,19 @@ available plugin settings with default values in `pom.xml`:
                             <!-- Name of `selection' directive -->
                             <selection>selection</selection>
                         </directive>
+
+                        <!-- https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Truncation -->
+                        <truncate>
+                            <!-- GraphQL schema truncation configuration -->
+                        </truncate>
+
+                        <!-- 
+                            https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Analysis-Tool 
+                        -->
+                        <analyze>
+                            <!-- Config of schema-analyze mojo to print a report to the console -->
+                            <!-- with all GraphQL types and fields that match the query. -->
+                        </analyze>
                     </schema>
 
                     <!-- Configuration of Kotlin DSL generation -->
