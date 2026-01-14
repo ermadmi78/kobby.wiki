@@ -72,7 +72,8 @@ To configure analysis tool, use the `analyze` section in the `schema` section:
                 </executions>
                 <configuration>
                     <schema>
-                        <!-- Configuration of schema-analyze mojo to print a report to the console -->
+                        <!-- Configuration of schema-analyze mojo -->
+                        <!-- to print a report to the console -->
                         <!-- with all GraphQL types and fields that match the query. -->
                         <analyze>
                             <!-- true - use a truncated GraphQL schema for analysis. -->
