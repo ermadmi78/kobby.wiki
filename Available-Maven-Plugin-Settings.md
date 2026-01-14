@@ -3,8 +3,10 @@ available plugin settings with default values in `pom.xml`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -56,13 +58,15 @@ available plugin settings with default values in `pom.xml`:
                             <selection>selection</selection>
                         </directive>
 
-                        <!-- https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Truncation -->
+                        <!-- 
+                        https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Truncation
+                        -->
                         <truncate>
                             <!-- GraphQL schema truncation configuration -->
                         </truncate>
 
                         <!-- 
-                            https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Analysis-Tool 
+                        https://github.com/ermadmi78/kobby/wiki/Maven-GraphQL-Schema-Analysis-Tool
                         -->
                         <analyze>
                             <!-- Config of schema-analyze mojo to print a report to the console -->
@@ -330,7 +334,8 @@ available plugin settings with default values in `pom.xml`:
 
                             <!-- GraphQL response errors access function -->
                             <!-- generated for adapters with extended API. -->
-                            <!-- See `adapter.extendedApi` and `adapter.throwException` properties. -->
+                            <!-- See `adapter.extendedApi` and -->
+                            <!-- `adapter.throwException` properties. -->
                             <!-- To enable GraphQL error propagation to the entity layer, -->
                             <!-- set `adapter.throwException` property to `false`. -->
                             <!-- https://github.com/ermadmi78/kobby/issues/48 -->
@@ -412,9 +417,12 @@ available plugin settings with default values in `pom.xml`:
                                 <!-- Postfix for qualification functions -->
                                 <onPostfix></onPostfix>
 
-                                <!-- Enable notation without parentheses for projection field getters -->
+                                <!-- Enable notation without parentheses -->
+                                <!-- for projection field getters -->
                                 <!-- https://github.com/ermadmi78/kobby/issues/54 -->
-                                <enableNotationWithoutParentheses>false</enableNotationWithoutParentheses>
+                                <enableNotationWithoutParentheses>
+                                    false
+                                </enableNotationWithoutParentheses>
                             </projection>
 
                             <!-- Configuration of DSL Entity Selection interfaces generation -->
@@ -468,7 +476,8 @@ available plugin settings with default values in `pom.xml`:
 
                         <!-- Configuration of adapter classes generation -->
                         <adapter>
-                            <!-- Is extended adapter API (with GraphQL errors and extensions) enabled -->
+                            <!-- Is extended adapter API -->
+                            <!-- (with GraphQL errors and extensions) enabled -->
                             <!-- https://github.com/ermadmi78/kobby/issues/48 -->
                             <!-- https://github.com/ermadmi78/kobby/issues/51 -->
                             <extendedApi>false</extendedApi>
