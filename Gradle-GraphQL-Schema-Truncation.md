@@ -356,7 +356,8 @@ Excluded object fields:
 
 [kobby] *******************************************************************************
 
-[kobby] GraphQL schema truncation completed. 10 GraphQL types excluded (3 objects, 1 interfaces, 1 unions, 2 enums, 3 inputs).
+[kobby] GraphQL schema truncation completed.
+[kobby] 10 GraphQL types excluded (3 objects, 1 interfaces, 1 unions, 2 enums, 3 inputs).
 [kobby] Truncated schema weight: 5 (4 objects, 1 interfaces).
 ```
 
@@ -411,6 +412,7 @@ Truncation result:
 ```text
 [kobby] GraphQL schema truncation enabled! (Kobby pattern case sensitive)
 [kobby] Source schema weight: 1313 (777 objects, 45 interfaces, 37 unions, 189 enums, 265 inputs).
-[kobby] GraphQL schema truncation completed. 1219 GraphQL types excluded (748 objects, 30 interfaces, 21 unions, 178 enums, 242 inputs).
+[kobby] GraphQL schema truncation completed.
+[kobby] 1219 GraphQL types excluded (748 objects, 30 interfaces, 21 unions, 178 enums, 242 inputs).
 [kobby] Truncated schema weight: 94 (29 objects, 15 interfaces, 16 unions, 11 enums, 23 inputs).
 ```
