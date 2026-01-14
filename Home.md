@@ -12,7 +12,7 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
     * [Kotlinx Serialization support](Gradle-Kotlinx-Serialization-Support)
     * [GraphQL Schema Truncation](Gradle-GraphQL-Schema-Truncation)
     * [GraphQL Schema Analysis Tool](Gradle-GraphQL-Schema-Analysis-Tool)
-    * [GSEL query syntax](Gradle-GraphQL-Schema-Exploration-Language)
+    * [GSEL query language](Gradle-GraphQL-Schema-Exploration-Language)
 * **Maven**
     * [Available plugin settings](Available-Maven-Plugin-Settings)
     * [GraphQL schema location](Maven-GraphQL-Schema-Location)
@@ -21,7 +21,7 @@ customize generated DSL by means of GraphQL schema directives and Kotlin extensi
     * [Kotlinx Serialization support](Maven-Kotlinx-Serialization-Support)
     * [GraphQL Schema Truncation](Maven-GraphQL-Schema-Truncation)
     * [GraphQL Schema Analysis Tool](Maven-GraphQL-Schema-Analysis-Tool)
-    * [GSEL query syntax](Maven-GraphQL-Schema-Exploration-Language)
+    * [GSEL query language](Maven-GraphQL-Schema-Exploration-Language)
 * **GraphQL Client DSL**
     * [Overview](Overview-of-generated-GraphQL-DSL)
     * [Abstract Data Types](Support-for-GraphQL-Abstract-Data-Types)
