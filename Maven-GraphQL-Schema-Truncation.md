@@ -22,8 +22,8 @@ The truncation occurs in two stages:
 * The second stage removes all GraphQL types from the schema that are not accessible from the schema root (Query,
   Mutation or Subscription types).
 
-To write a schema truncation query, we use the [GSEL language](Maven-GraphQL-Schema-Exploration-Language), which allows
-us to search for fields in various GraphQL types based on a set of conditions.
+To write a schema truncation query, we use the [GSEL query language](Maven-GraphQL-Schema-Exploration-Language),
+which allows us to search for fields in various GraphQL types based on a set of conditions.
 
 # Schema truncation configuration
 
