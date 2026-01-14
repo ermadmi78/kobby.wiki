@@ -31,8 +31,10 @@ To configure GraphQL schema truncation, use the `truncate` section in the `schem
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -57,10 +59,12 @@ To configure GraphQL schema truncation, use the `truncate` section in the `schem
                             <!-- By default, a simplified Kobby Pattern is used. -->
                             <regexEnabled>false</regexEnabled>
 
-                            <!-- Are patterns used in a GraphQL schema truncation query case sensitive -->
+                            <!-- Are patterns used in a GraphQL schema truncation query -->
+                            <!-- case sensitive -->
                             <caseSensitive>true</caseSensitive>
 
-                            <!-- A query used to truncate the GraphQL schema before generating code -->
+                            <!-- A query used to truncate the GraphQL schema -->
+                            <!-- before generating code -->
                             <queries>
                                 <!-- Schema truncation query (GSEL) -->
                             </queries>
@@ -77,8 +81,10 @@ A simple truncation configuration looks like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -130,8 +136,10 @@ say I only need the `Country` from the schema. Let exclude fields that return `F
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -234,8 +242,10 @@ implicitly accessible from the schema root. Let's exclude such fields too:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -356,8 +366,10 @@ Let's do it:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -457,7 +469,8 @@ Excluded object fields:
 
 [kobby] *******************************************************************************
 
-[kobby] GraphQL schema truncation completed. 10 GraphQL types excluded (3 objects, 1 interfaces, 1 unions, 2 enums, 3 inputs).
+[kobby] GraphQL schema truncation completed.
+[kobby] 10 GraphQL types excluded (3 objects, 1 interfaces, 1 unions, 2 enums, 3 inputs).
 [kobby] Truncated schema weight: 5 (4 objects, 1 interfaces).
 ```
 
@@ -474,8 +487,10 @@ not! Let's work only with those objects that we need to include in the resulting
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation=
+                 "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <build>
         <plugins>
             <plugin>
@@ -496,13 +511,16 @@ not! Let's work only with those objects that we need to include in the resulting
                                 <query>
                                     <type>__any</type>
                                     <include>
-                                        <dependency>__anyScalar|__anyEnum|User|Team|Organization</dependency>
+                                        <dependency>
+                                            __anyScalar|__anyEnum|User|Team|Organization
+                                        </dependency>
                                     </include>
                                 </query>
                                 <query>
                                     <type>__mutation</type>
                                     <include>
-                                        <argumentDependency>*User*Input*|*Team*Input*|*Organization*Input*
+                                        <argumentDependency>
+                                            *User*Input*|*Team*Input*|*Organization*Input*
                                         </argumentDependency>
                                     </include>
                                 </query>
@@ -529,6 +547,7 @@ Truncation result:
 ```text
 [kobby] GraphQL schema truncation enabled! (Kobby pattern case sensitive)
 [kobby] Source schema weight: 1313 (777 objects, 45 interfaces, 37 unions, 189 enums, 265 inputs).
-[kobby] GraphQL schema truncation completed. 1219 GraphQL types excluded (748 objects, 30 interfaces, 21 unions, 178 enums, 242 inputs).
+[kobby] GraphQL schema truncation completed.
+[kobby] 1219 GraphQL types excluded (748 objects, 30 interfaces, 21 unions, 178 enums, 242 inputs).
 [kobby] Truncated schema weight: 94 (29 objects, 15 interfaces, 16 unions, 11 enums, 23 inputs).
 ```
