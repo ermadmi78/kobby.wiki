@@ -158,7 +158,8 @@ kobby {
             // https://github.com/ermadmi78/kobby/issues/43
             maxNumberOfFieldsForImmutableDtoClass = 245 // Int
 
-            // Generate immutable Input class if number of GraphQL Input type fields <= property value.
+            // Generate immutable Input class
+            // if number of GraphQL Input type fields <= property value.
             // Otherwise, generate a mutable Input class.
             // Set the property value to 0 to always generate mutable Input classes.
             // https://github.com/ermadmi78/kobby/issues/43
